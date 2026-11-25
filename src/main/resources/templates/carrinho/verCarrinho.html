@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Carrinho de Compras — Novo SIGA')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Loja', 'Carrinho de Compras')}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow"><i class="ph ph-shopping-cart"></i> Compras</p>
+                <h1>
+                    <i class="ph ph-shopping-cart"></i>
+                    Carrinho de compras
+                    <span class="chip" th:text="${quantidadeTotal} + ' item(ns)'">0 itens</span>
+                </h1>
+            </div>
+            <div class="actions">
+                <a class="btn btn-ghost" th:href="@{/produtos/listar}">
+                    <i class="ph ph-arrow-left"></i> Continuar comprando
+                </a>
+                <form th:if="${!#lists.isEmpty(itensCarrinho)}" th:action="@{/carrinho/limpar}" method="post"
+                      onsubmit="return confirm('Deseja esvaziar todo o carrinho?');">
+                    <button class="btn btn-danger" type="submit">
+                        <i class="ph ph-trash"></i> Esvaziar carrinho
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="panel empty-cart-panel" th:if="${#lists.isEmpty(itensCarrinho)}">
+            <div class="empty-cart-box">
+                <span class="empty-cart-icon"><i class="ph ph-shopping-bag-open"></i></span>
+                <h2>Seu carrinho está vazio</h2>
+                <p>Explore o catálogo de produtos, utilize a busca ou os filtros para encontrar o que precisa e adicione itens ao carrinho.</p>
+                <div class="actions">
+                    <a class="btn btn-primary" th:href="@{/produtos/listar}">
+                        <i class="ph ph-package"></i> Explorar produtos
+                    </a>
+                    <a class="btn btn-ghost" th:href="@{/pedidos/listar}">
+                        <i class="ph ph-receipt"></i> Ver pedidos realizados
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-grid" th:if="${!#lists.isEmpty(itensCarrinho)}">
+            <div class="panel">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th><i class="ph ph-camera"></i> Produto</th>
+                            <th><i class="ph ph-align-left"></i> Descrição</th>
+                            <th><i class="ph ph-currency-circle-dollar"></i> Preço unit.</th>
+                            <th><i class="ph ph-plus-minus"></i> Quantidade</th>
+                            <th><i class="ph ph-calculator"></i> Subtotal</th>
+                            <th><i class="ph ph-dots-three"></i> Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${itensCarrinho}">
+                            <td class="item-foto-celula">
+                                <img class="avatar" th:if="${item.temImagem}"
+                                     th:src="@{/produtos/foto/{id}(id=${item.idProduto})}" alt="Imagem do produto">
+                                <i th:unless="${item.temImagem}" class="ph ph-image"></i>
+                            </td>
+                            <td>
+                                <strong th:text="${item.descricaoProduto}">Produto</strong>
+                                <div class="muted-sub" th:text="${item.marcaProduto + ' • ' + item.modeloProduto}">Marca • Modelo</div>
+                            </td>
+                            <td th:text="'R$ ' + ${#numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+                            <td>
+                                <form class="cart-qty-form" th:action="@{/carrinho/atualizar}" method="post">
+                                    <input type="hidden" name="idProduto" th:value="${item.idProduto}">
+                                    <div class="qty-stepper">
+                                        <button type="submit" name="acao" value="decrementar"
+                                                class="qty-btn" title="Diminuir quantidade">
+                                            <i class="ph ph-minus"></i>
+                                        </button>
+                                        <input type="number" name="quantidade" min="1" max="999"
+                                               class="item-qtd-input" th:value="${item.quantidade}"
+                                               onchange="this.form.submit()">
+                                        <button type="submit" name="acao" value="incrementar"
+                                                class="qty-btn" title="Aumentar quantidade">
+                                            <i class="ph ph-plus"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </td>
+                            <td>
+                                <strong th:text="'R$ ' + ${#numbers.formatDecimal(item.subtotal, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong>
+                            </td>
+                            <td>
+                                <a class="btn btn-sm btn-danger"
+                                   th:href="@{/carrinho/remover/{id}(id=${item.idProduto})}"
+                                   title="Remover do carrinho">
+                                    <i class="ph ph-trash"></i> Remover
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <aside class="form-panel cart-checkout-card">
+                <h2><i class="ph ph-credit-card"></i> Resumo do pedido</h2>
+                <div class="cart-summary-lines">
+                    <div class="cart-summary-row">
+                        <span>Itens no carrinho</span>
+                        <strong th:text="${quantidadeTotal}">0</strong>
+                    </div>
+                    <div class="cart-summary-row">
+                        <span>Tipos de produto</span>
+                        <strong th:text="${#lists.size(itensCarrinho)}">0</strong>
+                    </div>
+                    <div class="pedido-total">
+                        <span>Total a pagar</span>
+                        <strong th:text="'R$ ' + ${#numbers.formatDecimal(totalCarrinho, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong>
+                    </div>
+                </div>
+
+                <form class="fields" th:action="@{/carrinho/finalizar}" method="post">
+                    <label class="field">
+                        <span><i class="ph ph-student"></i> Aluno comprador</span>
+                        <select name="idAluno" required>
+                            <option value="" disabled selected>Selecione o aluno</option>
+                            <option th:each="aluno : ${alunos}"
+                                    th:value="${aluno.idAluno}"
+                                    th:text="${aluno.nomeAluno + ' (CPF: ' + aluno.cpfAluno + ')'}"></option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span><i class="ph ph-calendar"></i> Data do pedido</span>
+                        <input type="date" name="dataPedido" th:value="${dataHoje}" required>
+                    </label>
+                    <button class="btn btn-primary btn-block" type="submit">
+                        <i class="ph ph-check-circle"></i> Finalizar compra e gerar pedido
+                    </button>
+                </form>
+            </aside>
+        </div>
+
+        <section class="suggestions-section" th:if="${!#lists.isEmpty(produtosSugeridos)}">
+            <div class="page-head">
+                <div>
+                    <p class="eyebrow"><i class="ph ph-sparkle"></i> Sugestões para você</p>
+                    <h2 class="section-title"><i class="ph ph-package"></i> Outros produtos disponíveis</h2>
+                </div>
+                <a class="btn btn-sm btn-ghost" th:href="@{/produtos/listar}">
+                    Ver todos os produtos <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+            <div class="product-cards">
+                <article class="product-card" th:each="prod : ${produtosSugeridos}">
+                    <div class="product-card-img">
+                        <img th:if="${prod.imagemProduto != null}"
+                             th:src="@{/produtos/foto/{id}(id=${prod.idProduto})}" alt="Imagem do produto">
+                        <i th:unless="${prod.imagemProduto != null}" class="ph ph-package"></i>
+                    </div>
+                    <div class="product-card-body">
+                        <span class="chip" th:text="${prod.marcaProduto}">Marca</span>
+                        <strong th:text="${prod.descricaoProduto}">Descrição</strong>
+                        <small th:text="'Modelo: ' + ${prod.modeloProduto}">Modelo</small>
+                        <div class="product-card-footer">
+                            <span class="product-price"
+                                  th:text="'R$ ' + ${#numbers.formatDecimal(prod.valorProduto, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</span>
+                            <form th:action="@{/carrinho/adicionar}" method="post">
+                                <input type="hidden" name="idProduto" th:value="${prod.idProduto}">
+                                <input type="hidden" name="quantidade" value="1">
+                                <input type="hidden" name="redirect" value="/carrinho">
+                                <button type="submit" class="btn btn-sm btn-primary">
+                                    <i class="ph ph-shopping-cart-simple"></i> Adicionar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

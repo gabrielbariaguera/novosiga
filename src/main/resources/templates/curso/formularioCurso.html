@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Formulário de curso')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Cursos', ${curso.idCurso != null ? 'Editar Curso' : 'Cadastrar Curso'})}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+        <div class="form-wrap">
+            <section class="form-panel">
+                <h1>
+                    <i class="ph ph-books"></i>
+                    <span th:text="${curso.idCurso} != null ? 'Editar curso' : 'Cadastrar curso'">Formulário de curso</span>
+                </h1>
+                <form class="fields" th:action="@{/cursos/salvar}" method="post" th:object="${curso}">
+                    <input type="hidden" th:field="*{idCurso}">
+                    <label class="field">
+                        <span><i class="ph ph-bookmark-simple"></i> Nome</span>
+                        <input type="text" id="nomeCurso" th:field="*{nomeCurso}" maxlength="80" required>
+                    </label>
+                    <label class="field">
+                        <span><i class="ph ph-align-left"></i> Descrição</span>
+                        <textarea id="descricaoCurso" th:field="*{descricaoCurso}" maxlength="255" rows="3" required></textarea>
+                    </label>
+                    <label class="field">
+                        <span><i class="ph ph-clock"></i> Carga horária</span>
+                        <input type="number" id="cargaHorariaCurso" th:field="*{cargaHorariaCurso}" min="1" required>
+                    </label>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="ph ph-floppy-disk"></i> Salvar
+                        </button>
+                        <a class="btn btn-ghost" th:href="@{/cursos/listar}">
+                            <i class="ph ph-x"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

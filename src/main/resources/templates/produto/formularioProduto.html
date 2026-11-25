@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Formulário de produto')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Produtos', ${produto.idProduto != null ? 'Editar Produto' : 'Cadastrar Produto'})}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+        <div class="form-wrap">
+            <section class="form-panel">
+                <h1>
+                    <i class="ph ph-package"></i>
+                    <span th:text="${produto.idProduto} != null ? 'Editar produto' : 'Cadastrar produto'">Formulário de produto</span>
+                </h1>
+                <p class="item-aviso" th:if="${erroUpload}" th:text="${erroUpload}"></p>
+                <form class="fields" th:action="@{/produtos/salvar}" method="post"
+                      th:object="${produto}" enctype="multipart/form-data">
+                    <input type="hidden" th:field="*{idProduto}">
+                    <label class="field">
+                        <span><i class="ph ph-align-left"></i> Descrição</span>
+                        <textarea id="descricaoProduto" th:field="*{descricaoProduto}" maxlength="255" rows="3" required></textarea>
+                    </label>
+                    <div class="field-row cols-2">
+                        <label class="field">
+                            <span><i class="ph ph-tag"></i> Marca</span>
+                            <input type="text" id="marcaProduto" th:field="*{marcaProduto}" maxlength="80" required>
+                        </label>
+                        <label class="field">
+                            <span><i class="ph ph-cube"></i> Modelo</span>
+                            <input type="text" id="modeloProduto" th:field="*{modeloProduto}" maxlength="80" required>
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span><i class="ph ph-currency-circle-dollar"></i> Valor</span>
+                        <input type="number" id="valorProduto" th:field="*{valorProduto}" min="0" step="0.01" required>
+                    </label>
+                    <div class="photo-field">
+                        <span><i class="ph ph-camera"></i> Imagem do produto</span>
+                        <label class="photo-picker" for="fotoProduto">
+                            <img id="fotoPreview"
+                                 class="photo-preview"
+                                 alt="Prévia da imagem"
+                                 th:classappend="${produto.imagemProduto == null} ? ' is-empty'"
+                                 th:src="${produto.imagemProduto != null} ? @{/produtos/foto/{id}(id=${produto.idProduto})} : ''">
+                            <span class="photo-placeholder" th:classappend="${produto.imagemProduto != null} ? ' is-hidden'">
+                                <i class="ph ph-image"></i>
+                                Clique para escolher a imagem (até 15 MB)
+                            </span>
+                        </label>
+                        <input type="file" id="fotoProduto" name="foto" accept="image/*" data-photo-input>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="ph ph-floppy-disk"></i> Salvar
+                        </button>
+                        <a class="btn btn-ghost" th:href="@{/produtos/listar}">
+                            <i class="ph ph-x"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

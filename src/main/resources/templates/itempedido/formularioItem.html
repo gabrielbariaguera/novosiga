@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Formulário de item')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Itens de Pedido', ${item.idItem != null ? 'Editar Item' : 'Cadastrar Item'})}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+        <div class="form-wrap">
+            <section class="form-panel">
+                <h1>
+                    <i class="ph ph-list-bullets"></i>
+                    <span th:text="${item.idItem} != null ? 'Editar item' : 'Cadastrar item'">Formulário de item</span>
+                </h1>
+                <form class="fields" th:action="@{/itens/salvar}" method="post" th:object="${item}">
+                    <input type="hidden" th:field="*{idItem}">
+                    <label class="field">
+                        <span><i class="ph ph-receipt"></i> Pedido</span>
+                        <select th:field="*{pedido}" required>
+                            <option value="" disabled selected>Selecione um pedido</option>
+                            <option th:each="pedido : ${pedidos}"
+                                    th:value="${pedido.idPedido}"
+                                    th:text="'Pedido #' + ${pedido.idPedido}"></option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span><i class="ph ph-package"></i> Produto</span>
+                        <select th:field="*{produto}" required>
+                            <option value="" disabled selected>Selecione um produto</option>
+                            <option th:each="produto : ${produtos}"
+                                    th:value="${produto.idProduto}"
+                                    th:text="${produto.descricaoProduto}"></option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span><i class="ph ph-hash"></i> Quantidade</span>
+                        <input type="number" min="1" th:field="*{quantidade}" required>
+                    </label>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="ph ph-floppy-disk"></i> Salvar
+                        </button>
+                        <a class="btn btn-ghost" th:href="@{/itens/listar}">
+                            <i class="ph ph-x"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

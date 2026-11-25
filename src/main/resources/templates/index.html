@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Novo SIGA')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Painel Acadêmico', 'Visão Geral')}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+
+        <section class="hero">
+            <p class="eyebrow"><i class="ph ph-sparkle"></i> Bem-vindo</p>
+            <h1><i class="ph ph-graduation-cap"></i> Novo SIGA</h1>
+            <p>Um painel acadêmico para cadastrar, localizar e acompanhar alunos, cursos, professores, disciplinas, produtos e compras.</p>
+
+            <form class="hero-search" th:action="@{/buscar}" method="get" role="search">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="search" name="q"
+                       placeholder="O que você procura hoje? Busque produtos, alunos, cursos, disciplinas ou pedidos..."
+                       aria-label="Pesquisa rápida">
+                <button type="submit" class="btn btn-primary">
+                    <i class="ph ph-magnifying-glass"></i> Buscar
+                </button>
+            </form>
+        </section>
+
+        <div class="modules">
+            <a class="module" th:href="@{/alunos/listar}">
+                <div class="module-top">
+                    <span class="module-icon"><i class="ph ph-student"></i></span>
+                    <span class="chip" th:if="${totalAlunos != null}" th:text="${totalAlunos}">0</span>
+                </div>
+                <b>Alunos</b>
+                <span>Matrícula, endereço e foto.</span>
+            </a>
+            <a class="module" th:href="@{/cursos/listar}">
+                <div class="module-top">
+                    <span class="module-icon"><i class="ph ph-books"></i></span>
+                    <span class="chip" th:if="${totalCursos != null}" th:text="${totalCursos}">0</span>
+                </div>
+                <b>Cursos</b>
+                <span>Nome, descrição e carga horária.</span>
+            </a>
+            <a class="module" th:href="@{/professores/listar}">
+                <div class="module-top">
+                    <span class="module-icon"><i class="ph ph-chalkboard-teacher"></i></span>
+                    <span class="chip" th:if="${totalProfessores != null}" th:text="${totalProfessores}">0</span>
+                </div>
+                <b>Professores</b>
+                <span>Dados pessoais e graduação.</span>
+            </a>
+            <a class="module" th:href="@{/disciplinas/listar}">
+                <div class="module-top">
+                    <span class="module-icon"><i class="ph ph-notebook"></i></span>
+                    <span class="chip" th:if="${totalDisciplinas != null}" th:text="${totalDisciplinas}">0</span>
+                </div>
+                <b>Disciplinas</b>
+                <span>Vínculo com curso e professor.</span>
+            </a>
+            <a class="module" th:href="@{/produtos/listar}">
+                <div class="module-top">
+                    <span class="module-icon"><i class="ph ph-package"></i></span>
+                    <span class="chip" th:if="${totalProdutos != null}" th:text="${totalProdutos}">0</span>
+                </div>
+                <b>Produtos</b>
+                <span>Catálogo com busca, filtros e compra.</span>
+            </a>
+            <a class="module module-highlight" th:href="@{/carrinho}">
+                <div class="module-top">
+                    <span class="module-icon"><i class="ph ph-shopping-cart"></i></span>
+                    <span class="chip" th:text="${(carrinhoQtd != null ? carrinhoQtd : 0) + ' item(ns)'}">0 itens</span>
+                </div>
+                <b>Carrinho de Compras</b>
+                <span>Revise seus itens e finalize pedidos rapidamente.</span>
+            </a>
+            <a class="module" th:href="@{/pedidos/listar}">
+                <div class="module-top">
+                    <span class="module-icon"><i class="ph ph-receipt"></i></span>
+                    <span class="chip" th:if="${totalPedidos != null}" th:text="${totalPedidos}">0</span>
+                </div>
+                <b>Pedidos</b>
+                <span>Aluno, data, itens e total.</span>
+            </a>
+            <a class="module" th:href="@{/buscar}">
+                <div class="module-top">
+                    <span class="module-icon"><i class="ph ph-compass"></i></span>
+                    <span class="chip">Ctrl+K</span>
+                </div>
+                <b>Busca Global</b>
+                <span>Encontrabilidade rápida em todos os módulos.</span>
+            </a>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

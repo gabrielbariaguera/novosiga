@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Busca Global — Novo SIGA')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Encontrabilidade', 'Busca Global')}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow"><i class="ph ph-compass"></i> Encontrabilidade</p>
+                <h1><i class="ph ph-magnifying-glass"></i> Busca global no sistema</h1>
+            </div>
+        </div>
+
+        <section class="filter-bar">
+            <form class="filter-form global-search-form" th:action="@{/buscar}" method="get">
+                <div class="filter-group filter-group-grow">
+                    <label for="campoBuscaGlobal"><i class="ph ph-magnifying-glass"></i> Termo de pesquisa</label>
+                    <input type="search" id="campoBuscaGlobal" name="q"
+                           placeholder="Digite nome, descrição, marca, CPF, sigla, curso ou ID..."
+                           th:value="${termoBusca}" autofocus>
+                </div>
+                <div class="filter-group">
+                    <label for="moduloFiltro"><i class="ph ph-funnel"></i> Módulo</label>
+                    <select id="moduloFiltro" name="modulo">
+                        <option value="todos" th:selected="${moduloFiltro == 'todos'}">Todos os módulos</option>
+                        <option value="produtos" th:selected="${moduloFiltro == 'produtos'}">Produtos</option>
+                        <option value="alunos" th:selected="${moduloFiltro == 'alunos'}">Alunos</option>
+                        <option value="cursos" th:selected="${moduloFiltro == 'cursos'}">Cursos</option>
+                        <option value="professores" th:selected="${moduloFiltro == 'professores'}">Professores</option>
+                        <option value="disciplinas" th:selected="${moduloFiltro == 'disciplinas'}">Disciplinas</option>
+                        <option value="pedidos" th:selected="${moduloFiltro == 'pedidos'}">Pedidos</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" type="submit">
+                        <i class="ph ph-magnifying-glass"></i> Buscar
+                    </button>
+                    <a class="btn btn-ghost" th:if="${!#strings.isEmpty(termoBusca)}" th:href="@{/buscar}">
+                        <i class="ph ph-x"></i> Limpar
+                    </a>
+                </div>
+            </form>
+
+            <div class="category-pills" th:if="${!#strings.isEmpty(termoBusca)}">
+                <a class="category-pill"
+                   th:classappend="${moduloFiltro == 'todos'} ? ' is-active'"
+                   th:href="@{/buscar(q=${termoBusca}, modulo='todos')}">
+                    Todos (<span th:text="${totalResultados}">0</span>)
+                </a>
+                <a class="category-pill"
+                   th:classappend="${moduloFiltro == 'produtos'} ? ' is-active'"
+                   th:href="@{/buscar(q=${termoBusca}, modulo='produtos')}">
+                    <i class="ph ph-package"></i> Produtos (<span th:text="${#lists.size(produtosEncontrados)}">0</span>)
+                </a>
+                <a class="category-pill"
+                   th:classappend="${moduloFiltro == 'alunos'} ? ' is-active'"
+                   th:href="@{/buscar(q=${termoBusca}, modulo='alunos')}">
+                    <i class="ph ph-student"></i> Alunos (<span th:text="${#lists.size(alunosEncontrados)}">0</span>)
+                </a>
+                <a class="category-pill"
+                   th:classappend="${moduloFiltro == 'cursos'} ? ' is-active'"
+                   th:href="@{/buscar(q=${termoBusca}, modulo='cursos')}">
+                    <i class="ph ph-books"></i> Cursos (<span th:text="${#lists.size(cursosEncontrados)}">0</span>)
+                </a>
+                <a class="category-pill"
+                   th:classappend="${moduloFiltro == 'professores'} ? ' is-active'"
+                   th:href="@{/buscar(q=${termoBusca}, modulo='professores')}">
+                    <i class="ph ph-chalkboard-teacher"></i> Professores (<span th:text="${#lists.size(professoresEncontrados)}">0</span>)
+                </a>
+                <a class="category-pill"
+                   th:classappend="${moduloFiltro == 'disciplinas'} ? ' is-active'"
+                   th:href="@{/buscar(q=${termoBusca}, modulo='disciplinas')}">
+                    <i class="ph ph-notebook"></i> Disciplinas (<span th:text="${#lists.size(disciplinasEncontradas)}">0</span>)
+                </a>
+                <a class="category-pill"
+                   th:classappend="${moduloFiltro == 'pedidos'} ? ' is-active'"
+                   th:href="@{/buscar(q=${termoBusca}, modulo='pedidos')}">
+                    <i class="ph ph-receipt"></i> Pedidos (<span th:text="${#lists.size(pedidosEncontrados)}">0</span>)
+                </a>
+            </div>
+        </section>
+
+        <div class="panel empty-cart-panel" th:if="${#strings.isEmpty(termoBusca)}">
+            <div class="empty-cart-box">
+                <span class="empty-cart-icon"><i class="ph ph-compass"></i></span>
+                <h2>Encontre qualquer informação rapidamente</h2>
+                <p>Pesquise simultaneamente em Produtos, Alunos, Cursos, Professores, Disciplinas e Pedidos, ou navegue pelos atalhos rápidos abaixo.</p>
+                <div class="actions" style="justify-content: center;">
+                    <a class="btn btn-primary" th:href="@{/produtos/listar}"><i class="ph ph-package"></i> Catálogo de Produtos</a>
+                    <a class="btn btn-ghost" th:href="@{/carrinho}"><i class="ph ph-shopping-cart"></i> Carrinho</a>
+                    <a class="btn btn-ghost" th:href="@{/alunos/listar}"><i class="ph ph-student"></i> Alunos</a>
+                    <a class="btn btn-ghost" th:href="@{/cursos/listar}"><i class="ph ph-books"></i> Cursos</a>
+                    <a class="btn btn-ghost" th:href="@{/pedidos/listar}"><i class="ph ph-receipt"></i> Pedidos</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel empty-cart-panel" th:if="${!#strings.isEmpty(termoBusca) and totalResultados == 0}">
+            <div class="empty-cart-box">
+                <span class="empty-cart-icon"><i class="ph ph-magnifying-glass"></i></span>
+                <h2>Nenhum resultado encontrado para “<span th:text="${termoBusca}"></span>”</h2>
+                <p>Tente usar termos mais abrangentes, verificar a ortografia ou pesquisar em todos os módulos.</p>
+                <div class="actions" style="justify-content: center;">
+                    <a class="btn btn-primary" th:href="@{/buscar(q=${termoBusca}, modulo='todos')}">
+                        <i class="ph ph-arrows-clockwise"></i> Buscar em todos os módulos
+                    </a>
+                    <a class="btn btn-ghost" th:href="@{/produtos/listar}">
+                        <i class="ph ph-package"></i> Ver catálogo de produtos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-results-stack" th:if="${totalResultados > 0}">
+            <!-- Produtos -->
+            <section class="result-section" th:if="${!#lists.isEmpty(produtosEncontrados)}">
+                <div class="result-section-head">
+                    <h2><i class="ph ph-package"></i> Produtos (<span th:text="${#lists.size(produtosEncontrados)}">0</span>)</h2>
+                    <a class="btn btn-sm btn-ghost" th:href="@{/produtos/listar(q=${termoBusca})}">
+                        Filtrar no catálogo <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Descrição</th>
+                                <th>Marca / Modelo</th>
+                                <th>Valor</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="prod : ${produtosEncontrados}">
+                                <td th:text="${prod.idProduto}"></td>
+                                <td><strong th:text="${prod.descricaoProduto}"></strong></td>
+                                <td th:text="${prod.marcaProduto + ' • ' + prod.modeloProduto}"></td>
+                                <td th:text="'R$ ' + ${#numbers.formatDecimal(prod.valorProduto, 1, 'POINT', 2, 'COMMA')}"></td>
+                                <td>
+                                    <div class="actions">
+                                        <form th:action="@{/carrinho/adicionar}" method="post" class="inline-form">
+                                            <input type="hidden" name="idProduto" th:value="${prod.idProduto}">
+                                            <input type="hidden" name="quantidade" value="1">
+                                            <button type="submit" class="btn btn-sm btn-primary">
+                                                <i class="ph ph-shopping-cart-simple"></i> Comprar
+                                            </button>
+                                        </form>
+                                        <a class="btn btn-sm btn-ghost" th:href="@{/produtos/editar/{id}(id=${prod.idProduto})}">
+                                            <i class="ph ph-pencil-simple"></i> Editar
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Alunos -->
+            <section class="result-section" th:if="${!#lists.isEmpty(alunosEncontrados)}">
+                <div class="result-section-head">
+                    <h2><i class="ph ph-student"></i> Alunos (<span th:text="${#lists.size(alunosEncontrados)}">0</span>)</h2>
+                    <a class="btn btn-sm btn-ghost" th:href="@{/alunos/listar}">Ver todos <i class="ph ph-arrow-right"></i></a>
+                </div>
+                <div class="panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Cidade/UF</th>
+                                <th>Curso</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="aluno : ${alunosEncontrados}">
+                                <td th:text="${aluno.idAluno}"></td>
+                                <td><strong th:text="${aluno.nomeAluno}"></strong></td>
+                                <td th:text="${aluno.cpfAluno}"></td>
+                                <td th:text="${aluno.cidadeAluno + '/' + aluno.estadoAluno}"></td>
+                                <td th:text="${aluno.curso != null ? aluno.curso.nomeCurso : '—'}"></td>
+                                <td>
+                                    <a class="btn btn-sm btn-ghost" th:href="@{/alunos/editar/{id}(id=${aluno.idAluno})}">
+                                        <i class="ph ph-pencil-simple"></i> Editar
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Cursos -->
+            <section class="result-section" th:if="${!#lists.isEmpty(cursosEncontrados)}">
+                <div class="result-section-head">
+                    <h2><i class="ph ph-books"></i> Cursos (<span th:text="${#lists.size(cursosEncontrados)}">0</span>)</h2>
+                    <a class="btn btn-sm btn-ghost" th:href="@{/cursos/listar}">Ver todos <i class="ph ph-arrow-right"></i></a>
+                </div>
+                <div class="panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Descrição</th>
+                                <th>Carga Horária</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="curso : ${cursosEncontrados}">
+                                <td th:text="${curso.idCurso}"></td>
+                                <td><strong th:text="${curso.nomeCurso}"></strong></td>
+                                <td th:text="${curso.descricaoCurso}"></td>
+                                <td th:text="${curso.cargaHorariaCurso + 'h'}"></td>
+                                <td>
+                                    <a class="btn btn-sm btn-ghost" th:href="@{/cursos/editar/{id}(id=${curso.idCurso})}">
+                                        <i class="ph ph-pencil-simple"></i> Editar
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Professores -->
+            <section class="result-section" th:if="${!#lists.isEmpty(professoresEncontrados)}">
+                <div class="result-section-head">
+                    <h2><i class="ph ph-chalkboard-teacher"></i> Professores (<span th:text="${#lists.size(professoresEncontrados)}">0</span>)</h2>
+                    <a class="btn btn-sm btn-ghost" th:href="@{/professores/listar}">Ver todos <i class="ph ph-arrow-right"></i></a>
+                </div>
+                <div class="panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Graduação</th>
+                                <th>Telefone</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="prof : ${professoresEncontrados}">
+                                <td th:text="${prof.idProfessor}"></td>
+                                <td><strong th:text="${prof.nomeProfessor}"></strong></td>
+                                <td th:text="${prof.graduacaoProfessor}"></td>
+                                <td th:text="${prof.telefoneProfessor}"></td>
+                                <td>
+                                    <a class="btn btn-sm btn-ghost" th:href="@{/professores/editar/{id}(id=${prof.idProfessor})}">
+                                        <i class="ph ph-pencil-simple"></i> Editar
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Disciplinas -->
+            <section class="result-section" th:if="${!#lists.isEmpty(disciplinasEncontradas)}">
+                <div class="result-section-head">
+                    <h2><i class="ph ph-notebook"></i> Disciplinas (<span th:text="${#lists.size(disciplinasEncontradas)}">0</span>)</h2>
+                    <a class="btn btn-sm btn-ghost" th:href="@{/disciplinas/listar}">Ver todas <i class="ph ph-arrow-right"></i></a>
+                </div>
+                <div class="panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Sigla</th>
+                                <th>Curso</th>
+                                <th>Professor</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="disc : ${disciplinasEncontradas}">
+                                <td th:text="${disc.idDisciplina}"></td>
+                                <td><strong th:text="${disc.nomeDisciplina}"></strong></td>
+                                <td><span class="chip" th:text="${disc.siglaDisciplina}"></span></td>
+                                <td th:text="${disc.curso != null ? disc.curso.nomeCurso : '—'}"></td>
+                                <td th:text="${disc.professor != null ? disc.professor.nomeProfessor : '—'}"></td>
+                                <td>
+                                    <a class="btn btn-sm btn-ghost" th:href="@{/disciplinas/editar/{id}(id=${disc.idDisciplina})}">
+                                        <i class="ph ph-pencil-simple"></i> Editar
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Pedidos -->
+            <section class="result-section" th:if="${!#lists.isEmpty(pedidosEncontrados)}">
+                <div class="result-section-head">
+                    <h2><i class="ph ph-receipt"></i> Pedidos (<span th:text="${#lists.size(pedidosEncontrados)}">0</span>)</h2>
+                    <a class="btn btn-sm btn-ghost" th:href="@{/pedidos/listar}">Ver todos <i class="ph ph-arrow-right"></i></a>
+                </div>
+                <div class="panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Data</th>
+                                <th>Aluno</th>
+                                <th>Total</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="ped : ${pedidosEncontrados}">
+                                <td th:text="${ped.idPedido}"></td>
+                                <td th:text="${ped.dataPedido}"></td>
+                                <td th:text="${ped.aluno != null ? ped.aluno.nomeAluno : '—'}"></td>
+                                <td th:text="${ped.totalPedido != null} ? 'R$ ' + ${#numbers.formatDecimal(ped.totalPedido, 1, 'POINT', 2, 'COMMA')} : '—'"></td>
+                                <td>
+                                    <a class="btn btn-sm btn-ghost" th:href="@{/pedidos/editar/{id}(id=${ped.idPedido})}">
+                                        <i class="ph ph-pencil-simple"></i> Editar
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

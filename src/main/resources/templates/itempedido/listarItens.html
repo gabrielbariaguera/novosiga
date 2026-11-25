@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lista de Itens')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Pedidos', 'Itens de Pedido')}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+        <div class="page-head">
+            <div>
+                <p class="eyebrow"><i class="ph ph-list-bullets"></i> Itens</p>
+                <h1><i class="ph ph-list-bullets"></i> Itens de pedido</h1>
+            </div>
+            <a class="btn btn-primary" th:href="@{/itens/criar}">
+                <i class="ph ph-plus"></i> Cadastrar item
+            </a>
+        </div>
+        <div class="panel">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th><i class="ph ph-hash"></i> ID</th>
+                        <th><i class="ph ph-receipt"></i> Pedido</th>
+                        <th><i class="ph ph-package"></i> Produto</th>
+                        <th><i class="ph ph-hash"></i> Qtd</th>
+                        <th><i class="ph ph-currency-circle-dollar"></i> Preço</th>
+                        <th><i class="ph ph-currency-circle-dollar"></i> Subtotal</th>
+                        <th><i class="ph ph-dots-three"></i> Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(itens)}">
+                        <td class="empty" colspan="7">
+                            <i class="ph ph-tray"></i>
+                            Nenhum item cadastrado.
+                        </td>
+                    </tr>
+                    <tr th:each="item : ${itens}">
+                        <td th:text="${item.idItem}"></td>
+                        <td th:text="${item.pedido != null ? item.pedido.idPedido : '—'}"></td>
+                        <td th:text="${item.produto != null ? item.produto.descricaoProduto : '—'}"></td>
+                        <td th:text="${item.quantidade}"></td>
+                        <td th:text="${item.preco != null} ? 'R$ ' + ${#numbers.formatDecimal(item.preco, 1, 'POINT', 2, 'COMMA')} : '—'"></td>
+                        <td th:text="${item.subtotal != null} ? 'R$ ' + ${#numbers.formatDecimal(item.subtotal, 1, 'POINT', 2, 'COMMA')} : '—'"></td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn btn-sm btn-ghost"
+                                   th:href="@{/itens/editar/{id}(id=${item.idItem})}">
+                                    <i class="ph ph-pencil-simple"></i> Editar
+                                </a>
+                                <a class="btn btn-sm btn-danger"
+                                   th:href="@{/itens/excluir/{id}(id=${item.idItem})}"
+                                   onclick="return confirm('Excluir este item?');">
+                                    <i class="ph ph-trash"></i> Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

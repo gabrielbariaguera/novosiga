@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lista de Pedidos')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Vendas', 'Lista de Pedidos')}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow"><i class="ph ph-receipt"></i> Pedidos</p>
+                <h1><i class="ph ph-receipt"></i> Lista de pedidos</h1>
+            </div>
+            <div class="actions">
+                <a class="btn btn-ghost" th:href="@{/carrinho}">
+                    <i class="ph ph-shopping-cart"></i> Ir ao carrinho
+                </a>
+                <a class="btn btn-primary" th:href="@{/pedidos/criar}">
+                    <i class="ph ph-plus"></i> Cadastrar pedido
+                </a>
+            </div>
+        </div>
+
+        <div class="table-search-bar">
+            <div class="table-search-input">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="search" placeholder="Filtrar pedidos por ID, aluno, data ou valor..."
+                       data-table-filter="#tabelaPedidos" aria-label="Filtrar pedidos">
+            </div>
+            <span class="table-search-count" data-filter-count="#tabelaPedidos">
+                Total: <strong th:text="${#lists.size(pedidos)}">0</strong> pedido(s)
+            </span>
+        </div>
+
+        <div class="panel">
+            <table class="data-table" id="tabelaPedidos" data-sortable-table>
+                <thead>
+                    <tr>
+                        <th data-sort="number"><i class="ph ph-hash"></i> ID</th>
+                        <th data-sort="text"><i class="ph ph-calendar"></i> Data</th>
+                        <th data-sort="text"><i class="ph ph-student"></i> Aluno</th>
+                        <th data-sort="number"><i class="ph ph-list-bullets"></i> Itens</th>
+                        <th data-sort="currency"><i class="ph ph-currency-circle-dollar"></i> Total</th>
+                        <th><i class="ph ph-dots-three"></i> Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(pedidos)}">
+                        <td class="empty" colspan="6">
+                            <i class="ph ph-tray"></i>
+                            Nenhum pedido cadastrado.
+                        </td>
+                    </tr>
+                    <tr th:each="pedido : ${pedidos}" data-filter-row>
+                        <td th:text="${pedido.idPedido}"></td>
+                        <td th:text="${pedido.dataPedido}"></td>
+                        <td th:text="${pedido.aluno != null ? pedido.aluno.nomeAluno : '—'}"></td>
+                        <td th:text="${pedido.itens != null ? #lists.size(pedido.itens) : 0}"></td>
+                        <td th:attr="data-sort-value=${pedido.totalPedido}"
+                            th:text="${pedido.totalPedido != null} ? 'R$ ' + ${#numbers.formatDecimal(pedido.totalPedido, 1, 'POINT', 2, 'COMMA')} : '—'"></td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn btn-sm btn-ghost"
+                                   th:href="@{/pedidos/editar/{id}(id=${pedido.idPedido})}">
+                                    <i class="ph ph-pencil-simple"></i> Editar
+                                </a>
+                                <a class="btn btn-sm btn-danger"
+                                   th:href="@{/pedidos/excluir/{id}(id=${pedido.idPedido})}"
+                                   onclick="return confirm('Excluir este pedido?');">
+                                    <i class="ph ph-trash"></i> Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lista de Professores')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Corpo Docente', 'Lista de Professores')}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow"><i class="ph ph-chalkboard-teacher"></i> Professores</p>
+                <h1><i class="ph ph-chalkboard-teacher"></i> Lista de professores</h1>
+            </div>
+            <a class="btn btn-primary" th:href="@{/professores/criar}">
+                <i class="ph ph-plus"></i> Cadastrar professor
+            </a>
+        </div>
+
+        <div class="table-search-bar">
+            <div class="table-search-input">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="search" placeholder="Filtrar professores por nome, CPF, graduação ou endereço..."
+                       data-table-filter="#tabelaProfessores" aria-label="Filtrar professores">
+            </div>
+            <span class="table-search-count" data-filter-count="#tabelaProfessores">
+                Total: <strong th:text="${#lists.size(professores)}">0</strong> professor(es)
+            </span>
+        </div>
+
+        <div class="panel">
+            <table class="data-table" id="tabelaProfessores" data-sortable-table>
+                <thead>
+                    <tr>
+                        <th data-sort="number"><i class="ph ph-hash"></i> ID</th>
+                        <th data-sort="text"><i class="ph ph-user"></i> Nome</th>
+                        <th data-sort="text"><i class="ph ph-identification-card"></i> CPF</th>
+                        <th><i class="ph ph-cardholder"></i> RG</th>
+                        <th><i class="ph ph-phone"></i> Telefone</th>
+                        <th data-sort="text"><i class="ph ph-map-trifold"></i> Endereço</th>
+                        <th data-sort="text"><i class="ph ph-certificate"></i> Graduação</th>
+                        <th><i class="ph ph-dots-three"></i> Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(professores)}">
+                        <td class="empty" colspan="8">
+                            <i class="ph ph-tray"></i>
+                            Nenhum professor cadastrado.
+                        </td>
+                    </tr>
+                    <tr th:each="professor : ${professores}" data-filter-row>
+                        <td th:text="${professor.idProfessor}"></td>
+                        <td th:text="${professor.nomeProfessor}"></td>
+                        <td th:text="${professor.cpfProfessor}"></td>
+                        <td th:text="${professor.rgProfessor}"></td>
+                        <td th:text="${professor.telefoneProfessor}"></td>
+                        <td th:text="${professor.enderecoProfessor}"></td>
+                        <td th:text="${professor.graduacaoProfessor}"></td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn btn-sm btn-ghost"
+                                   th:href="@{/professores/editar/{id}(id=${professor.idProfessor})}">
+                                    <i class="ph ph-pencil-simple"></i> Editar
+                                </a>
+                                <a class="btn btn-sm btn-danger"
+                                   th:href="@{/professores/excluir/{id}(id=${professor.idProfessor})}"
+                                   onclick="return confirm('Excluir este professor?');">
+                                    <i class="ph ph-trash"></i> Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Formulário de aluno')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Alunos', ${aluno.idAluno != null ? 'Editar Aluno' : 'Cadastrar Aluno'})}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+        <div class="form-wrap">
+            <section class="form-panel">
+                <h1>
+                    <i class="ph ph-student"></i>
+                    <span th:text="${aluno.idAluno} != null ? 'Editar aluno' : 'Cadastrar aluno'">Formulário de aluno</span>
+                </h1>
+                <p class="item-aviso" th:if="${erroUpload}" th:text="${erroUpload}"></p>
+                <form class="fields" th:action="@{/alunos/salvar}" method="post"
+                      th:object="${aluno}" enctype="multipart/form-data">
+                    <input type="hidden" th:field="*{idAluno}">
+                    <label class="field">
+                        <span><i class="ph ph-user"></i> Nome</span>
+                        <input type="text" id="nomeAluno" th:field="*{nomeAluno}" maxlength="50" required>
+                    </label>
+                    <div class="field-row cols-2">
+                        <label class="field">
+                            <span><i class="ph ph-identification-card"></i> CPF</span>
+                            <input type="text" id="cpfAluno" th:field="*{cpfAluno}" maxlength="11" required>
+                        </label>
+                        <label class="field">
+                            <span><i class="ph ph-phone"></i> Telefone</span>
+                            <input type="text" id="telefoneAluno" th:field="*{telefoneAluno}" maxlength="11" required>
+                        </label>
+                    </div>
+                    <div class="field-row cols-3">
+                        <label class="field">
+                            <span><i class="ph ph-map-pin"></i> CEP</span>
+                            <input type="text" id="cepAluno" th:field="*{cepAluno}" maxlength="8" required>
+                        </label>
+                        <label class="field">
+                            <span><i class="ph ph-signpost"></i> Bairro</span>
+                            <input type="text" id="bairroAluno" th:field="*{bairroAluno}" maxlength="40" required>
+                        </label>
+                    </div>
+                    <div class="field-row cols-cidade">
+                        <label class="field">
+                            <span><i class="ph ph-buildings"></i> Cidade</span>
+                            <input type="text" id="cidadeAluno" th:field="*{cidadeAluno}" maxlength="40" required>
+                        </label>
+                        <label class="field">
+                            <span><i class="ph ph-flag"></i> Estado (UF)</span>
+                            <input type="text" id="estadoAluno" th:field="*{estadoAluno}" maxlength="2" required>
+                        </label>
+                        <label class="field">
+                            <span><i class="ph ph-books"></i> Curso</span>
+                            <select id="idCurso" th:field="*{curso}">
+                                <option value="">Selecione um curso</option>
+                                <option th:each="curso : ${cursos}"
+                                        th:text="${curso.nomeCurso}"
+                                        th:value="${curso.idCurso}"></option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="photo-field">
+                        <span><i class="ph ph-camera"></i> Foto do aluno</span>
+                        <label class="photo-picker" for="fotoAluno">
+                            <img id="fotoPreview"
+                                 class="photo-preview"
+                                 alt="Prévia da foto"
+                                 th:classappend="${aluno.fotoAluno == null} ? ' is-empty'"
+                                 th:src="${aluno.fotoAluno != null} ? @{/alunos/foto/{id}(id=${aluno.idAluno})} : ''">
+                            <span class="photo-placeholder" th:classappend="${aluno.fotoAluno != null} ? ' is-hidden'">
+                                <i class="ph ph-image"></i>
+                                Clique para escolher a imagem
+                            </span>
+                        </label>
+                        <input type="file" id="fotoAluno" name="foto" accept="image/*" data-photo-input>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="ph ph-floppy-disk"></i> Salvar
+                        </button>
+                        <a class="btn btn-ghost" th:href="@{/alunos/listar}">
+                            <i class="ph ph-x"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lista de Alunos')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Cadastro', 'Lista de Alunos')}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow"><i class="ph ph-student"></i> Alunos</p>
+                <h1><i class="ph ph-student"></i> Lista de alunos</h1>
+            </div>
+            <a class="btn btn-primary" th:href="@{/alunos/criar}">
+                <i class="ph ph-plus"></i> Cadastrar aluno
+            </a>
+        </div>
+
+        <div class="table-search-bar">
+            <div class="table-search-input">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="search" placeholder="Filtrar alunos por nome, CPF, cidade, curso ou ID..."
+                       data-table-filter="#tabelaAlunos" aria-label="Filtrar alunos">
+            </div>
+            <span class="table-search-count" data-filter-count="#tabelaAlunos">
+                Total: <strong th:text="${#lists.size(alunos)}">0</strong> aluno(s)
+            </span>
+        </div>
+
+        <div class="panel">
+            <table class="data-table" id="tabelaAlunos" data-sortable-table>
+                <thead>
+                    <tr>
+                        <th><i class="ph ph-camera"></i> Foto</th>
+                        <th data-sort="number"><i class="ph ph-hash"></i> ID</th>
+                        <th data-sort="text"><i class="ph ph-user"></i> Nome</th>
+                        <th data-sort="text"><i class="ph ph-identification-card"></i> CPF</th>
+                        <th><i class="ph ph-phone"></i> Telefone</th>
+                        <th><i class="ph ph-map-pin"></i> CEP</th>
+                        <th data-sort="text"><i class="ph ph-signpost"></i> Bairro</th>
+                        <th data-sort="text"><i class="ph ph-buildings"></i> Cidade</th>
+                        <th data-sort="text"><i class="ph ph-flag"></i> Estado</th>
+                        <th data-sort="text"><i class="ph ph-books"></i> Curso</th>
+                        <th><i class="ph ph-dots-three"></i> Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(alunos)}">
+                        <td class="empty" colspan="11">
+                            <i class="ph ph-tray"></i>
+                            Nenhum aluno cadastrado.
+                        </td>
+                    </tr>
+                    <tr th:each="aluno : ${alunos}" data-filter-row>
+                        <td>
+                            <img class="avatar" th:if="${aluno.fotoAluno != null}"
+                                 th:src="@{/alunos/foto/{id}(id=${aluno.idAluno})}" alt="Foto do aluno">
+                            <i th:unless="${aluno.fotoAluno != null}" class="ph ph-user-circle"></i>
+                        </td>
+                        <td th:text="${aluno.idAluno}"></td>
+                        <td th:text="${aluno.nomeAluno}"></td>
+                        <td th:text="${aluno.cpfAluno}"></td>
+                        <td th:text="${aluno.telefoneAluno}"></td>
+                        <td th:text="${aluno.cepAluno}"></td>
+                        <td th:text="${aluno.bairroAluno}"></td>
+                        <td th:text="${aluno.cidadeAluno}"></td>
+                        <td th:text="${aluno.estadoAluno}"></td>
+                        <td th:text="${aluno.curso != null ? aluno.curso.nomeCurso : '—'}"></td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn btn-sm btn-ghost"
+                                   th:href="@{/alunos/editar/{id}(id=${aluno.idAluno})}">
+                                    <i class="ph ph-pencil-simple"></i> Editar
+                                </a>
+                                <a class="btn btn-sm btn-danger"
+                                   th:href="@{/alunos/excluir/{id}(id=${aluno.idAluno})}"
+                                   onclick="return confirm('Excluir este aluno?');">
+                                    <i class="ph ph-trash"></i> Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

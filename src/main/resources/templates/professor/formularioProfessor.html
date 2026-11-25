@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Formulário de professor')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Professores', ${professor.idProfessor != null ? 'Editar Professor' : 'Cadastrar Professor'})}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+        <div class="form-wrap">
+            <section class="form-panel">
+                <h1>
+                    <i class="ph ph-chalkboard-teacher"></i>
+                    <span th:text="${professor.idProfessor} != null ? 'Editar professor' : 'Cadastrar professor'">Formulário de professor</span>
+                </h1>
+                <form class="fields" th:action="@{/professores/salvar}" method="post" th:object="${professor}">
+                    <input type="hidden" th:field="*{idProfessor}">
+                    <label class="field">
+                        <span><i class="ph ph-user"></i> Nome</span>
+                        <input type="text" id="nomeProfessor" th:field="*{nomeProfessor}" maxlength="80" required>
+                    </label>
+                    <div class="field-row cols-2">
+                        <label class="field">
+                            <span><i class="ph ph-identification-card"></i> CPF</span>
+                            <input type="text" id="cpfProfessor" th:field="*{cpfProfessor}" maxlength="11" required>
+                        </label>
+                        <label class="field">
+                            <span><i class="ph ph-cardholder"></i> RG</span>
+                            <input type="text" id="rgProfessor" th:field="*{rgProfessor}" maxlength="20" required>
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span><i class="ph ph-phone"></i> Telefone</span>
+                        <input type="text" id="telefoneProfessor" th:field="*{telefoneProfessor}" maxlength="11" required>
+                    </label>
+                    <label class="field">
+                        <span><i class="ph ph-map-trifold"></i> Endereço</span>
+                        <input type="text" id="enderecoProfessor" th:field="*{enderecoProfessor}" maxlength="120" required>
+                    </label>
+                    <label class="field">
+                        <span><i class="ph ph-certificate"></i> Graduação</span>
+                        <input type="text" id="graduacaoProfessor" th:field="*{graduacaoProfessor}" maxlength="80" required>
+                    </label>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="ph ph-floppy-disk"></i> Salvar
+                        </button>
+                        <a class="btn btn-ghost" th:href="@{/professores/listar}">
+                            <i class="ph ph-x"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

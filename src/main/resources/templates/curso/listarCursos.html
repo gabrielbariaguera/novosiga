@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lista de Cursos')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Grade', 'Lista de Cursos')}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow"><i class="ph ph-books"></i> Cursos</p>
+                <h1><i class="ph ph-books"></i> Lista de cursos</h1>
+            </div>
+            <a class="btn btn-primary" th:href="@{/cursos/criar}">
+                <i class="ph ph-plus"></i> Cadastrar curso
+            </a>
+        </div>
+
+        <div class="table-search-bar">
+            <div class="table-search-input">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="search" placeholder="Filtrar cursos por nome, descrição ou carga horária..."
+                       data-table-filter="#tabelaCursos" aria-label="Filtrar cursos">
+            </div>
+            <span class="table-search-count" data-filter-count="#tabelaCursos">
+                Total: <strong th:text="${#lists.size(cursos)}">0</strong> curso(s)
+            </span>
+        </div>
+
+        <div class="panel">
+            <table class="data-table" id="tabelaCursos" data-sortable-table>
+                <thead>
+                    <tr>
+                        <th data-sort="number"><i class="ph ph-hash"></i> ID</th>
+                        <th data-sort="text"><i class="ph ph-bookmark-simple"></i> Nome</th>
+                        <th data-sort="text"><i class="ph ph-align-left"></i> Descrição</th>
+                        <th data-sort="number"><i class="ph ph-clock"></i> Carga horária</th>
+                        <th><i class="ph ph-dots-three"></i> Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(cursos)}">
+                        <td class="empty" colspan="5">
+                            <i class="ph ph-tray"></i>
+                            Nenhum curso cadastrado.
+                        </td>
+                    </tr>
+                    <tr th:each="curso : ${cursos}" data-filter-row>
+                        <td th:text="${curso.idCurso}"></td>
+                        <td th:text="${curso.nomeCurso}"></td>
+                        <td th:text="${curso.descricaoCurso}"></td>
+                        <td th:text="${curso.cargaHorariaCurso}"></td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn btn-sm btn-ghost"
+                                   th:href="@{/cursos/editar/{id}(id=${curso.idCurso})}">
+                                    <i class="ph ph-pencil-simple"></i> Editar
+                                </a>
+                                <a class="btn btn-sm btn-danger"
+                                   th:href="@{/cursos/excluir/{id}(id=${curso.idCurso})}"
+                                   onclick="return confirm('Excluir este curso?');">
+                                    <i class="ph ph-trash"></i> Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

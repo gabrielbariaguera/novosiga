@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Formulário de disciplina')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Disciplinas', ${disciplina.idDisciplina != null ? 'Editar Disciplina' : 'Cadastrar Disciplina'})}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+        <div class="form-wrap">
+            <section class="form-panel">
+                <h1>
+                    <i class="ph ph-notebook"></i>
+                    <span th:text="${disciplina.idDisciplina} != null ? 'Editar disciplina' : 'Cadastrar disciplina'">Formulário de disciplina</span>
+                </h1>
+                <form class="fields" th:action="@{/disciplinas/salvar}" method="post" th:object="${disciplina}">
+                    <input type="hidden" th:field="*{idDisciplina}">
+                    <label class="field">
+                        <span><i class="ph ph-bookmark-simple"></i> Nome</span>
+                        <input type="text" id="nomeDisciplina" th:field="*{nomeDisciplina}" maxlength="80" required>
+                    </label>
+                    <div class="field-row cols-2">
+                        <label class="field">
+                            <span><i class="ph ph-hash"></i> Sigla</span>
+                            <input type="text" id="siglaDisciplina" th:field="*{siglaDisciplina}" maxlength="10" required>
+                        </label>
+                        <label class="field">
+                            <span><i class="ph ph-clock"></i> Carga horária</span>
+                            <input type="number" id="cargaHorariaDisciplina" th:field="*{cargaHorariaDisciplina}" min="1" required>
+                        </label>
+                    </div>
+                    <div class="field-row cols-2">
+                        <label class="field">
+                            <span><i class="ph ph-books"></i> Curso</span>
+                            <select id="idCurso" th:field="*{curso}">
+                                <option value="" disabled selected>Selecione um curso</option>
+                                <option th:each="curso : ${cursos}"
+                                        th:text="${curso.nomeCurso}"
+                                        th:value="${curso.idCurso}"></option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span><i class="ph ph-chalkboard-teacher"></i> Professor</span>
+                            <select id="idProfessor" th:field="*{professor}">
+                                <option value="" disabled selected>Selecione um professor</option>
+                                <option th:each="professor : ${professores}"
+                                        th:text="${professor.nomeProfessor}"
+                                        th:value="${professor.idProfessor}"></option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="ph ph-floppy-disk"></i> Salvar
+                        </button>
+                        <a class="btn btn-ghost" th:href="@{/disciplinas/listar}">
+                            <i class="ph ph-x"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

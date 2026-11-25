@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Novo SIGA — Sistema de Gestão Acadêmica e Loja Universitária com Carrinho de Compras e Busca Unificada">
+    <title th:text="${title}">Novo SIGA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" th:href="@{/css/app.css(v=6)}">
+</head>
+<body>
+<aside th:fragment="navbar" class="rail" aria-label="Menu principal">
+    <a class="brand" th:href="@{/novosiga}">
+        <span class="brand-mark"><i class="ph ph-graduation-cap"></i></span>
+        <span>
+            <strong>Novo SIGA</strong>
+            <small>Sistema acadêmico</small>
+        </span>
+    </a>
+
+    <form class="rail-search" th:action="@{/buscar}" method="get" role="search" aria-label="Busca global no sistema">
+        <i class="ph ph-magnifying-glass"></i>
+        <input type="search" name="q" placeholder="Buscar no sistema... (Ctrl+K)"
+               th:value="${termoBusca}" data-global-search-input autocomplete="off">
+    </form>
+
+    <nav>
+        <a th:href="@{/novosiga}"><i class="ph ph-house"></i> Início</a>
+        <a th:href="@{/alunos/listar}"><i class="ph ph-student"></i> Alunos</a>
+        <a th:href="@{/cursos/listar}"><i class="ph ph-books"></i> Cursos</a>
+        <a th:href="@{/professores/listar}"><i class="ph ph-chalkboard-teacher"></i> Professores</a>
+        <a th:href="@{/disciplinas/listar}"><i class="ph ph-notebook"></i> Disciplinas</a>
+        <a th:href="@{/produtos/listar}"><i class="ph ph-package"></i> Produtos</a>
+        <a th:href="@{/carrinho}" class="nav-cart-link">
+            <i class="ph ph-shopping-cart"></i>
+            <span>Carrinho</span>
+            <span class="cart-badge"
+                  th:classappend="${carrinhoQtd == null or carrinhoQtd == 0} ? ' is-zero'"
+                  th:text="${carrinhoQtd != null ? carrinhoQtd : 0}">0</span>
+        </a>
+        <a th:href="@{/pedidos/listar}"><i class="ph ph-receipt"></i> Pedidos</a>
+        <a th:href="@{/buscar}"><i class="ph ph-compass"></i> Busca Global</a>
+    </nav>
+    <p class="rail-foot">Gestão acadêmica, catálogo de produtos e carrinho de compras integrado.</p>
+</aside>
+
+<div th:fragment="topbar(secao, paginaAtual)" class="topbar">
+    <div class="topbar-left">
+        <button class="rail-toggle" type="button" data-rail-toggle>
+            <i class="ph ph-list"></i> Menu
+        </button>
+        <nav class="breadcrumbs" aria-label="Trilha de navegação">
+            <a th:href="@{/novosiga}"><i class="ph ph-house"></i> Início</a>
+            <span class="breadcrumb-sep"><i class="ph ph-caret-right"></i></span>
+            <span class="breadcrumb-section" th:text="${secao}">Seção</span>
+            <th:block th:if="${paginaAtual != null and !#strings.isEmpty(paginaAtual)}">
+                <span class="breadcrumb-sep"><i class="ph ph-caret-right"></i></span>
+                <strong class="breadcrumb-current" th:text="${paginaAtual}">Página</strong>
+            </th:block>
+        </nav>
+    </div>
+    <div class="topbar-actions">
+        <form class="topbar-search" th:action="@{/buscar}" method="get" role="search">
+            <i class="ph ph-magnifying-glass"></i>
+            <input type="search" name="q" placeholder="Pesquisar produtos, alunos, cursos..."
+                   th:value="${termoBusca}" aria-label="Pesquisar em todo o sistema">
+            <kbd class="kbd-hint" title="Atalho de teclado">Ctrl K</kbd>
+        </form>
+        <a class="topbar-cart" th:href="@{/carrinho}" title="Ir para o carrinho de compras">
+            <i class="ph ph-shopping-cart"></i>
+            <span class="topbar-cart-label">Carrinho</span>
+            <span class="cart-badge" th:text="${carrinhoQtd != null ? carrinhoQtd : 0}">0</span>
+            <span class="topbar-cart-total"
+                  th:if="${carrinhoTotal != null and carrinhoTotal > 0}"
+                  th:text="'R$ ' + ${#numbers.formatDecimal(carrinhoTotal, 1, 'POINT', 2, 'COMMA')}"></span>
+        </a>
+    </div>
+</div>
+
+<div th:fragment="flashMessages">
+    <div class="alert alert-success" th:if="${mensagemSucesso}">
+        <i class="ph ph-check-circle"></i>
+        <span th:text="${mensagemSucesso}"></span>
+    </div>
+    <div class="alert alert-danger" th:if="${mensagemErro}">
+        <i class="ph ph-warning-circle"></i>
+        <span th:text="${mensagemErro}"></span>
+    </div>
+</div>
+
+<th:block th:fragment="scripts">
+    <div class="rail-overlay" data-rail-toggle></div>
+    <script th:src="@{/js/app.js(v=6)}"></script>
+</th:block>
+</body>
+</html>
