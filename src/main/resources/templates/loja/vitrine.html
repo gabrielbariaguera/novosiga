@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Loja — Novo SIGA')}"></head>
+<body>
+    <aside th:replace="~{fragments :: navbar}"></aside>
+    <main class="workspace">
+        <div th:replace="~{fragments :: topbar('Loja', '')}"></div>
+        <div th:replace="~{fragments :: flashMessages}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow"><i class="ph ph-storefront"></i> Loja Universitária</p>
+                <h1><i class="ph ph-storefront"></i> Loja de produtos</h1>
+            </div>
+            <div class="actions">
+                <a class="btn btn-primary" th:href="@{/carrinho}">
+                    <i class="ph ph-shopping-cart"></i> Ver carrinho
+                    <span class="cart-badge" th:text="${carrinhoQtd != null ? carrinhoQtd : 0}">0</span>
+                </a>
+                <a class="btn btn-ghost" th:href="@{/produtos/listar}">
+                    <i class="ph ph-sliders-horizontal"></i> Gerenciar produtos
+                </a>
+            </div>
+        </div>
+
+        <section class="filter-bar" aria-label="Busca e filtros da loja">
+            <form class="filter-form" th:action="@{/loja}" method="get">
+                <div class="filter-group filter-group-grow">
+                    <label for="buscaLoja"><i class="ph ph-magnifying-glass"></i> Pesquisar na loja</label>
+                    <input type="search" id="buscaLoja" name="q"
+                           placeholder="Busque por nome, marca ou modelo..."
+                           th:value="${filtroQ}">
+                </div>
+                <div class="filter-group">
+                    <label for="lojaMarca"><i class="ph ph-tag"></i> Marca</label>
+                    <select id="lojaMarca" name="marca">
+                        <option value="">Todas as marcas</option>
+                        <option th:each="m : ${marcasDisponiveis}"
+                                th:value="${m}"
+                                th:text="${m}"
+                                th:selected="${filtroMarca != null and filtroMarca.equalsIgnoreCase(m)}"></option>
+                    </select>
+                </div>
+                <div class="filter-group filter-group-sm">
+                    <label for="lojaPrecoMin"><i class="ph ph-currency-circle-dollar"></i> Preço mín.</label>
+                    <input type="number" id="lojaPrecoMin" name="precoMin" step="0.01" min="0"
+                           placeholder="0,00" th:value="${filtroPrecoMin}">
+                </div>
+                <div class="filter-group filter-group-sm">
+                    <label for="lojaPrecoMax"><i class="ph ph-currency-circle-dollar"></i> Preço máx.</label>
+                    <input type="number" id="lojaPrecoMax" name="precoMax" step="0.01" min="0"
+                           placeholder="Sem limite" th:value="${filtroPrecoMax}">
+                </div>
+                <div class="filter-group">
+                    <label for="lojaOrdem"><i class="ph ph-arrows-down-up"></i> Ordenar por</label>
+                    <select id="lojaOrdem" name="ordem">
+                        <option value="" th:selected="${#strings.isEmpty(filtroOrdem)}">Destaques</option>
+                        <option value="menor_preco" th:selected="${filtroOrdem == 'menor_preco'}">Menor preço</option>
+                        <option value="maior_preco" th:selected="${filtroOrdem == 'maior_preco'}">Maior preço</option>
+                        <option value="nome_asc" th:selected="${filtroOrdem == 'nome_asc'}">Nome (A–Z)</option>
+                        <option value="nome_desc" th:selected="${filtroOrdem == 'nome_desc'}">Nome (Z–A)</option>
+                        <option value="recentes" th:selected="${filtroOrdem == 'recentes'}">Mais recentes</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" type="submit">
+                        <i class="ph ph-funnel"></i> Filtrar
+                    </button>
+                    <a class="btn btn-ghost" th:if="${temFiltroAtivo}" th:href="@{/loja}">
+                        <i class="ph ph-x"></i> Limpar
+                    </a>
+                </div>
+            </form>
+
+            <div class="filter-meta">
+                <span>
+                    Exibindo <strong th:text="${#lists.size(produtos)}">0</strong>
+                    <span th:if="${totalGeralProdutos != null}" th:text="' de ' + ${totalGeralProdutos}"></span>
+                    produto(s) disponíveis
+                </span>
+                <div class="active-chips" th:if="${temFiltroAtivo}">
+                    <span class="chip" th:if="${!#strings.isEmpty(filtroQ)}" th:text="'Busca: ' + ${filtroQ}"></span>
+                    <span class="chip" th:if="${!#strings.isEmpty(filtroMarca)}" th:text="'Marca: ' + ${filtroMarca}"></span>
+                    <span class="chip" th:if="${filtroPrecoMin != null}" th:text="'Mín: R$ ' + ${filtroPrecoMin}"></span>
+                    <span class="chip" th:if="${filtroPrecoMax != null}" th:text="'Máx: R$ ' + ${filtroPrecoMax}"></span>
+                </div>
+            </div>
+
+            <div class="category-pills" th:if="${!#lists.isEmpty(marcasDisponiveis)}">
+                <a class="category-pill"
+                   th:classappend="${#strings.isEmpty(filtroMarca)} ? ' is-active'"
+                   th:href="@{/loja(q=${filtroQ}, precoMin=${filtroPrecoMin}, precoMax=${filtroPrecoMax}, ordem=${filtroOrdem})}">
+                    Todas as marcas
+                </a>
+                <a class="category-pill"
+                   th:each="m : ${marcasDisponiveis}"
+                   th:classappend="${filtroMarca != null and filtroMarca.equalsIgnoreCase(m)} ? ' is-active'"
+                   th:href="@{/loja(q=${filtroQ}, marca=${m}, precoMin=${filtroPrecoMin}, precoMax=${filtroPrecoMax}, ordem=${filtroOrdem})}"
+                   th:text="${m}">Marca</a>
+            </div>
+        </section>
+
+        <div class="panel empty-cart-panel" th:if="${#lists.isEmpty(produtos)}">
+            <div class="empty-cart-box">
+                <span class="empty-cart-icon"><i class="ph ph-storefront"></i></span>
+                <h2 th:text="${temFiltroAtivo} ? 'Nenhum produto encontrado com esses filtros' : 'Nenhum produto disponível na loja'">
+                    Nenhum produto encontrado
+                </h2>
+                <p th:text="${temFiltroAtivo} ? 'Tente remover algum filtro ou buscar por outro termo.' : 'Cadastre produtos para que eles apareçam na vitrine da loja.'"></p>
+                <div class="actions">
+                    <a class="btn btn-primary" th:if="${temFiltroAtivo}" th:href="@{/loja}">
+                        <i class="ph ph-arrows-clockwise"></i> Limpar filtros
+                    </a>
+                    <a class="btn btn-ghost" th:href="@{/produtos/criar}">
+                        <i class="ph ph-plus"></i> Cadastrar produto
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <section class="store-grid" th:if="${!#lists.isEmpty(produtos)}" aria-label="Vitrine de produtos">
+            <article class="product-card store-card" th:each="prod : ${produtos}">
+                <div class="product-card-img store-card-img">
+                    <img th:if="${prod.imagemProduto != null}"
+                         th:src="@{/produtos/foto/{id}(id=${prod.idProduto})}"
+                         th:alt="${'Imagem de ' + prod.descricaoProduto}">
+                    <i th:unless="${prod.imagemProduto != null}" class="ph ph-package"></i>
+                </div>
+                <div class="product-card-body">
+                    <a class="chip chip-link"
+                       th:href="@{/loja(marca=${prod.marcaProduto})}"
+                       th:text="${prod.marcaProduto}"
+                       title="Filtrar por esta marca">Marca</a>
+                    <h2 class="store-card-title" th:text="${prod.descricaoProduto}">Descrição do produto</h2>
+                    <small th:text="'Modelo: ' + ${prod.modeloProduto}">Modelo</small>
+
+                    <div class="store-card-price-row">
+                        <span class="product-price"
+                              th:text="${prod.valorProduto != null} ? 'R$ ' + ${#numbers.formatDecimal(prod.valorProduto, 1, 'POINT', 2, 'COMMA')} : '—'">R$ 0,00</span>
+                    </div>
+
+                    <form class="store-card-form" th:action="@{/carrinho/adicionar}" method="post">
+                        <input type="hidden" name="idProduto" th:value="${prod.idProduto}">
+                        <input type="hidden" name="redirect" value="/loja">
+                        <input type="number" name="quantidade" value="1" min="1" max="99"
+                               class="quick-qty-input" aria-label="Quantidade">
+                        <button type="submit" class="btn btn-sm btn-primary store-buy-btn">
+                            <i class="ph ph-shopping-cart-simple"></i> Adicionar ao carrinho
+                        </button>
+                    </form>
+                </div>
+            </article>
+        </section>
+    </main>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

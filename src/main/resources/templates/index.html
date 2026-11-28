@@ -56,13 +56,21 @@
                 <b>Disciplinas</b>
                 <span>Vínculo com curso e professor.</span>
             </a>
+            <a class="module module-highlight" th:href="@{/loja}">
+                <div class="module-top">
+                    <span class="module-icon"><i class="ph ph-storefront"></i></span>
+                    <span class="chip" th:if="${totalProdutos != null}" th:text="${totalProdutos + ' itens'}">0 itens</span>
+                </div>
+                <b>Loja</b>
+                <span>Vitrine de produtos com busca, filtros e compra rápida.</span>
+            </a>
             <a class="module" th:href="@{/produtos/listar}">
                 <div class="module-top">
                     <span class="module-icon"><i class="ph ph-package"></i></span>
                     <span class="chip" th:if="${totalProdutos != null}" th:text="${totalProdutos}">0</span>
                 </div>
                 <b>Produtos</b>
-                <span>Catálogo com busca, filtros e compra.</span>
+                <span>Cadastro e manutenção dos produtos.</span>
             </a>
             <a class="module module-highlight" th:href="@{/carrinho}">
                 <div class="module-top">

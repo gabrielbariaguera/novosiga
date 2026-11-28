@@ -4,7 +4,7 @@
 <body>
     <aside th:replace="~{fragments :: navbar}"></aside>
     <main class="workspace">
-        <div th:replace="~{fragments :: topbar('Produtos', 'Carrinho')}"></div>
+        <div th:replace="~{fragments :: topbar('Loja', 'Carrinho')}"></div>
         <div th:replace="~{fragments :: flashMessages}"></div>
 
         <div class="page-head">
@@ -17,7 +17,7 @@
                 </h1>
             </div>
             <div class="actions">
-                <a class="btn btn-ghost" th:href="@{/produtos/listar}">
+                <a class="btn btn-ghost" th:href="@{/loja}">
                     <i class="ph ph-arrow-left"></i> Continuar comprando
                 </a>
                 <form th:if="${!#lists.isEmpty(itensCarrinho)}" th:action="@{/carrinho/limpar}" method="post"
@@ -35,8 +35,8 @@
                 <h2>Seu carrinho está vazio</h2>
                 <p>Explore o catálogo de produtos, utilize a busca ou os filtros para encontrar o que precisa e adicione itens ao carrinho.</p>
                 <div class="actions">
-                    <a class="btn btn-primary" th:href="@{/produtos/listar}">
-                        <i class="ph ph-package"></i> Explorar produtos
+                    <a class="btn btn-primary" th:href="@{/loja}">
+                        <i class="ph ph-storefront"></i> Explorar loja
                     </a>
                     <a class="btn btn-ghost" th:href="@{/pedidos/listar}">
                         <i class="ph ph-receipt"></i> Ver pedidos realizados
@@ -147,8 +147,8 @@
                     <p class="eyebrow"><i class="ph ph-sparkle"></i> Sugestões para você</p>
                     <h2 class="section-title"><i class="ph ph-package"></i> Outros produtos disponíveis</h2>
                 </div>
-                <a class="btn btn-sm btn-ghost" th:href="@{/produtos/listar}">
-                    Ver todos os produtos <i class="ph ph-arrow-right"></i>
+                <a class="btn btn-sm btn-ghost" th:href="@{/loja}">
+                    Ir para a loja <i class="ph ph-arrow-right"></i>
                 </a>
             </div>
             <div class="product-cards">

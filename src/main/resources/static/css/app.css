@@ -1327,3 +1327,56 @@ textarea:focus {
         align-items: stretch;
     }
 }
+
+
+/* === Vitrine da Loja (/loja) === */
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 20px;
+}
+
+.store-card {
+    transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.store-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+}
+
+.store-card-img {
+    height: 175px;
+}
+
+.store-card-title {
+    margin: 4px 0 0;
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    line-height: 1.3;
+    color: var(--ink);
+}
+
+.chip-link:hover {
+    background: var(--gold-2);
+}
+
+.store-card-price-row {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.store-card-price-row .product-price {
+    font-size: 1.32rem;
+}
+
+.store-card-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.store-buy-btn {
+    flex: 1;
+}
