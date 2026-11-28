@@ -49,22 +49,28 @@
 
 <div th:fragment="topbar(secao, paginaAtual)" class="topbar"
      th:with="secaoUrl=${
-        secao == 'Alunos' or secao == 'Cadastro' ? '/alunos/listar' :
-        (secao == 'Cursos' or secao == 'Grade' ? '/cursos/listar' :
-        (secao == 'Professores' or secao == 'Corpo Docente' ? '/professores/listar' :
-        (secao == 'Disciplinas' or secao == 'Oferta' ? '/disciplinas/listar' :
-        (secao == 'Produtos' or secao == 'Catálogo' or secao == 'Loja' ? '/produtos/listar' :
-        (secao == 'Pedidos' or secao == 'Vendas' ? '/pedidos/listar' :
-        (secao == 'Itens de Pedido' ? '/itens/listar' :
-        (secao == 'Encontrabilidade' ? '/buscar' : '/novosiga')))))))
+        secao == 'Alunos' ? '/alunos/listar' :
+        (secao == 'Cursos' ? '/cursos/listar' :
+        (secao == 'Professores' ? '/professores/listar' :
+        (secao == 'Disciplinas' ? '/disciplinas/listar' :
+        (secao == 'Produtos' ? '/produtos/listar' :
+        (secao == 'Pedidos' ? '/pedidos/listar' :
+        (secao == 'Carrinho' ? '/carrinho' :
+        (secao == 'Busca Global' ? '/buscar' : '/novosiga')))))))
      }">
     <div class="topbar-left">
         <button class="rail-toggle" type="button" data-rail-toggle>
             <i class="ph ph-list"></i> Menu
         </button>
         <nav class="breadcrumbs" aria-label="Trilha de navegação">
-            <a th:href="@{/novosiga}"><i class="ph ph-house"></i> Início</a>
-            <th:block th:if="${secao != null and !#strings.isEmpty(secao) and secao != 'Painel Acadêmico'}">
+            <a th:if="${secao != null and !#strings.isEmpty(secao)}" th:href="@{/novosiga}">
+                <i class="ph ph-house"></i> Início
+            </a>
+            <strong th:unless="${secao != null and !#strings.isEmpty(secao)}"
+                    class="breadcrumb-current" aria-current="page">
+                <i class="ph ph-house"></i> Início
+            </strong>
+            <th:block th:if="${secao != null and !#strings.isEmpty(secao)}">
                 <span class="breadcrumb-sep" aria-hidden="true"><i class="ph ph-caret-right"></i></span>
                 <a th:if="${paginaAtual != null and !#strings.isEmpty(paginaAtual)}"
                    class="breadcrumb-section"

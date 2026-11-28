@@ -4,7 +4,7 @@
 <body>
     <aside th:replace="~{fragments :: navbar}"></aside>
     <main class="workspace">
-        <div th:replace="~{fragments :: topbar('Itens de Pedido', ${item.idItem != null ? 'Editar Item' : 'Cadastrar Item'})}"></div>
+        <div th:replace="~{fragments :: topbar('Pedidos', ${item.idItem != null ? 'Editar Item' : 'Cadastrar Item'})}"></div>
         <div th:replace="~{fragments :: flashMessages}"></div>
         <div class="form-wrap">
             <section class="form-panel">
