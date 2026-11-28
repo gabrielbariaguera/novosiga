@@ -13,9 +13,8 @@
                 <h1><i class="ph ph-package"></i> Catálogo de produtos</h1>
             </div>
             <div class="actions">
-                <a class="btn btn-ghost" th:href="@{/carrinho}">
-                    <i class="ph ph-shopping-cart"></i> Ver carrinho
-                    <span class="cart-badge" th:text="${carrinhoQtd != null ? carrinhoQtd : 0}">0</span>
+                <a class="btn btn-ghost" th:href="@{/loja}">
+                    <i class="ph ph-storefront"></i> Ver na loja
                 </a>
                 <a class="btn btn-primary" th:href="@{/produtos/criar}">
                     <i class="ph ph-plus"></i> Cadastrar produto
@@ -96,13 +95,12 @@
                         <th data-sort="text"><i class="ph ph-tag"></i> Marca</th>
                         <th data-sort="text"><i class="ph ph-cube"></i> Modelo</th>
                         <th data-sort="currency"><i class="ph ph-currency-circle-dollar"></i> Valor</th>
-                        <th><i class="ph ph-shopping-cart"></i> Comprar</th>
                         <th><i class="ph ph-dots-three"></i> Ações</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:if="${#lists.isEmpty(produtos)}">
-                        <td class="empty" colspan="8">
+                        <td class="empty" colspan="7">
                             <i class="ph ph-tray"></i>
                             <span th:text="${temFiltroAtivo} ? 'Nenhum produto corresponde aos filtros selecionados.' : 'Nenhum produto cadastrado.'">
                                 Nenhum produto cadastrado.
@@ -121,17 +119,6 @@
                         <td th:text="${produto.modeloProduto}"></td>
                         <td th:attr="data-sort-value=${produto.valorProduto}"
                             th:text="${produto.valorProduto != null} ? 'R$ ' + ${#numbers.formatDecimal(produto.valorProduto, 1, 'POINT', 2, 'COMMA')} : '—'"></td>
-                        <td>
-                            <form class="quick-cart-form" th:action="@{/carrinho/adicionar}" method="post">
-                                <input type="hidden" name="idProduto" th:value="${produto.idProduto}">
-                                <input type="hidden" name="redirect" value="/produtos/listar">
-                                <input type="number" name="quantidade" value="1" min="1" max="99"
-                                       class="quick-qty-input" aria-label="Quantidade">
-                                <button class="btn btn-sm btn-primary" type="submit" title="Adicionar ao carrinho">
-                                    <i class="ph ph-shopping-cart-simple"></i> Adicionar
-                                </button>
-                            </form>
-                        </td>
                         <td>
                             <div class="actions">
                                 <a class="btn btn-sm btn-ghost"
