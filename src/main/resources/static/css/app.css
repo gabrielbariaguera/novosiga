@@ -772,7 +772,9 @@ textarea:focus {
 }
 
 .breadcrumbs a:hover {
-    color: var(--ink);
+    color: var(--teal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .breadcrumb-sep {
